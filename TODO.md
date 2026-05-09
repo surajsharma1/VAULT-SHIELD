@@ -1,12 +1,8 @@
-# Fixing File Hash 500 Error
+# TODO
 
-**Status:** In Progress
+- [x] Update `vercel.json` installCommand to install npm workspaces so `npm run build --workspace=CLIENT` works.
 
-## Steps:
-- [x] 1. Install multer: cd SERVER && npm install multer
-- [x] 2. Update SERVER/routes/securityRoutes.js: Add multer middleware for file-hash route
-- [x] 3. Update SERVER/controllers/securityController.js: Fix fileHashChecker for file upload
-- [x] 4. Restart server: cd SERVER && npm run dev
-- [ ] 5. Test endpoint & frontend
-- [ ] 6. Update TODO.md complete
-- [ ] 7. attempt_completion
+- [x] Re-deploy to Vercel and verify CLIENT build succeeds.
+
+- [ ] Verify Render is using `render.yaml` (no dashboard override running `npm run dev`).
+
