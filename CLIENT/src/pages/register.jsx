@@ -56,7 +56,7 @@ export default function Register() {
           </div>
           <div className="auth-logo-name">Vault<span>Shield</span></div>
         </div>
-        <p className="auth-subtitle">Create your VaultShield account</p>
+        <p className="auth-subtitle">Create your DefendLab account</p>
 
         {error && <div className="alert alert-error">{error}</div>}
 

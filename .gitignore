@@ -3,13 +3,13 @@ node_modules/
 CLIENT/node_modules/
 SERVER/node_modules/
 
-# Environment variables - NEVER commit real secrets
+# Environment variables
+.env
 SERVER/.env
 CLIENT/.env
 
 # Build output
 CLIENT/dist/
-CLIENT/build/
 
 # Logs
 *.log
@@ -18,10 +18,3 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
-
-# IDE
-.vscode/
-.idea/
-
-# Temporary
-test.txt

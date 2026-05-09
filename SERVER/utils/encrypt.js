@@ -1,6 +1,6 @@
 const CryptoJS = require('crypto-js');
 
-const SECRET_KEY = process.env.ENCRYPTION_KEY || 'vaultshield-secret-key-2024';
+const SECRET_KEY = process.env.ENCRYPTION_KEY || 'defendlab-secret-key-2024';
 
 const encrypt = (text) => {
   return CryptoJS.AES.encrypt(text, SECRET_KEY).toString();

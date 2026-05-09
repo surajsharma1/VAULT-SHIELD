@@ -8,21 +8,21 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem('vaultshield_user');
+      const stored = localStorage.getItem('defendlab_user');
       if (stored) setUser(JSON.parse(stored));
     } catch {
-      localStorage.removeItem('vaultshield_user');
+      localStorage.removeItem('defendlab_user');
     }
     setLoading(false);
   }, []);
 
   const login = (userData) => {
-    localStorage.setItem('vaultshield_user', JSON.stringify(userData));
+    localStorage.setItem('defendlab_user', JSON.stringify(userData));
     setUser(userData);
   };
 
   const logout = () => {
-    localStorage.removeItem('vaultshield_user');
+    localStorage.removeItem('defendlab_user');
     setUser(null);
   };
 

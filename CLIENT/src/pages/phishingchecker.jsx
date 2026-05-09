@@ -190,11 +190,18 @@ export default function PhishingChecker() {
                     <div className="result-url">{url}</div>
                     {result.findings && result.findings.length > 0 ? (
                       result.findings.map((f, i) => (
-                        <div key={i} className="finding-item">
-                          <span className={`sev sev-${f.severity?.toLowerCase()}`}>
-                            {f.severity?.toUpperCase()}
-                          </span>
-                          <span>{f.label || f.message}</span>
+                        <div key={i} className="finding-item" style={{ flexDirection: 'column', alignItems: 'flex-start', gap: '4px' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                            <span className={`sev sev-${f.severity?.toLowerCase()}`}>
+                              {f.severity?.toUpperCase()}
+                            </span>
+                            <span>{f.label || f.message}</span>
+                          </div>
+                          {f.detail && (
+                            <div style={{ fontSize: '11px', color: 'var(--text2)', paddingLeft: '0', marginTop: '2px', lineHeight: '1.5' }}>
+                              {f.detail}
+                            </div>
+                          )}
                         </div>
                       ))
                     ) : (

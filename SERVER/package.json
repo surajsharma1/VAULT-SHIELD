@@ -1,7 +1,7 @@
 {
-  "name": "vaultshield-server",
+  "name": "defend-lab-server",
   "version": "1.0.0",
-  "description": "VaultShield backend server",
+  "description": "DefendLab backend server",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

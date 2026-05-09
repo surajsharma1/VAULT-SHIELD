@@ -17,7 +17,18 @@ export default function DnsLookup() {
     setResult(null);
     setError('');
     try {
-      const data = await dnsLookupApi(user.token, input.trim());
+      // Accept full URLs or bare domains — extract hostname if needed
+      let domain = input.trim();
+      try {
+        if (/^https?:\/\//i.test(domain)) {
+          domain = new URL(domain).hostname;
+        } else if (domain.includes('/')) {
+          domain = domain.split('/')[0];
+        }
+      } catch { /* send as-is, server will validate */ }
+      domain = domain.split(':')[0];
+
+      const data = await dnsLookupApi(user.token, domain);
       setResult(data);
     } catch (e) {
       setError(e.message);
@@ -59,7 +70,7 @@ export default function DnsLookup() {
                 className="form-input"
                 value={input}
                 onChange={(e) => { setInput(e.target.value); setResult(null); setError(''); }}
-                placeholder="e.g. google.com"
+                placeholder="e.g. google.com or https://google.com"
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmit()}
               />
               <button className="btn btn-primary" onClick={handleSubmit} disabled={loading || !input.trim()}>

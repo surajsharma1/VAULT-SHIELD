@@ -1,25 +1,21 @@
 {
-  "name": "vault-shield",
+  "name": "defend-lab",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "DefendLab - Security Tools Monorepo",
+  "private": true,
+  "workspaces": [
+    "CLIENT",
+    "SERVER"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "concurrently \"npm run dev --workspace=SERVER\" \"npm run dev --workspace=CLIENT\"",
+    "dev:server": "npm run dev --workspace=SERVER",
+    "dev:client": "npm run dev --workspace=CLIENT",
+    "build": "npm run build --workspace=CLIENT",
+    "start:server": "npm run start --workspace=SERVER",
+    "install:all": "npm install && npm install --workspace=CLIENT && npm install --workspace=SERVER"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "bcryptjs": "^3.0.3",
-    "cors": "^2.8.6",
-    "crypto-js": "^4.2.0",
-    "dotenv": "^17.4.1",
-    "express": "^5.2.1",
-    "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.4.1"
-  },
-  "devDependencies": {
-    "nodemon": "^3.1.14"
-  }
+  "license": "ISC"
 }

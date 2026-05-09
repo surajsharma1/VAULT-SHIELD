@@ -1,129 +1,133 @@
-# VaultShield 🛡️
+# DefendLab 🛡️
 
-A full-stack cybersecurity web app combining an **AES-256 encrypted password manager** with a suite of **security awareness tools**.
+A full-stack security tools platform — password vault, phishing scanner, IP/WHOIS/DNS lookup, port scanner, SSL checker, and more.
+
+## Monorepo Structure
+
+```
+defend-lab/
+├── CLIENT/          # React + Vite frontend (Vercel)
+├── SERVER/          # Node.js + Express backend (Render)
+├── vercel.json      # Vercel deployment config
+├── render.yaml      # Render deployment config
+└── package.json     # Monorepo root
+```
 
 ## Tech Stack
 
-| Layer    | Technology                              |
-|----------|-----------------------------------------|
-| Frontend | React 18 + Vite + React Router v6       |
-| Backend  | Node.js + Express 5                     |
-| Database | MongoDB (Mongoose)                      |
-| Auth     | JWT (7-day expiry) + bcrypt             |
-| Crypto   | AES-256 (crypto-js) + Node.js `crypto` |
+**Frontend** — React 18, React Router v6, Vite  
+**Backend** — Node.js, Express 5, MongoDB (Mongoose)  
+**Auth** — JWT + bcryptjs  
+**Security Tools** — geoip-lite, whois-json, portscanner, validator, axios  
 
 ---
 
-## Features
+## Local Development
 
-### 🔐 Password Vault
-- Add, edit, delete encrypted password entries
-- AES-256 encryption at rest
-- One-click password generator
-- HaveIBeenPwned breach check (k-anonymity API)
+### 1. Clone & Install
 
-### 🛠 Security Tools
-- **Phishing Checker** — URL risk scoring + WHOIS domain age analysis
-- **Password Strength Analyzer** — Real-time strength scoring
-- **IP Lookup** — GeoIP data for any IP address
-- **WHOIS Lookup** — Domain registration details
-- **DNS Lookup** — A, MX, NS records
-- **Port Scanner** — Common port status check
-- **SSL Checker** — HTTPS/SSL availability
-- **HTTP Header Analyzer** — Inspect response headers
-- **File Hash Checker** — MD5, SHA-1, SHA-256, SHA-512 hashes
+```bash
+git clone <your-repo-url>
+cd defend-lab
+
+# Install all dependencies
+npm install --workspace=CLIENT
+npm install --workspace=SERVER
+```
+
+### 2. Configure Environment
+
+```bash
+# Backend
+cp SERVER/.env.example SERVER/.env
+# Fill in MONGO_URI, JWT_SECRET, ENCRYPTION_KEY
+```
+
+### 3. Run
+
+```bash
+# Both frontend + backend (requires concurrently)
+npm run dev
+
+# Or individually
+npm run dev:client    # http://localhost:3000
+npm run dev:server    # http://localhost:5000
+```
 
 ---
 
-## Setup
+## Deployment
 
-### 1. Clone the repo
+### Backend → Render
 
-```bash
-git clone https://github.com/yourusername/vaultshield.git
-cd vaultshield
-```
+1. Push this repo to GitHub
+2. Go to [render.com](https://render.com) → New → Web Service
+3. Connect your GitHub repo
+4. Render will auto-detect `render.yaml` — confirm the settings:
+   - **Root Directory:** `SERVER`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+5. Add environment variables in Render dashboard:
+   - `MONGO_URI`
+   - `JWT_SECRET`
+   - `ENCRYPTION_KEY`
+   - `CLIENT_URL` → your Vercel frontend URL (add after deploying frontend)
 
-### 2. Backend setup
+### Frontend → Vercel
 
-```bash
-cd SERVER
-npm install
-cp .env.example .env
-# Fill in your values in .env
-npm run dev
-```
+1. Go to [vercel.com](https://vercel.com) → New Project
+2. Import your GitHub repo
+3. Vercel auto-detects `vercel.json` — confirm:
+   - **Build Command:** `npm run build --workspace=CLIENT`
+   - **Output Directory:** `CLIENT/dist`
+4. Add environment variable:
+   - `VITE_API_URL` → your Render backend URL (e.g. `https://defend-lab-server.onrender.com`)
+5. Deploy
 
-### 3. Frontend setup
+> **After both are live:** Go back to Render → update `CLIENT_URL` with your Vercel URL to allow CORS.
 
-```bash
-cd CLIENT
-npm install
-cp .env.example .env
-# Set VITE_API_URL=http://localhost:5000 (or your backend URL)
-npm run dev
-```
+---
 
-### Environment Variables
+## API Routes
 
-**SERVER/.env**
-```
+| Method | Route | Auth | Description |
+|--------|-------|------|-------------|
+| POST | `/api/auth/register` | No | Register |
+| POST | `/api/auth/login` | No | Login |
+| GET | `/api/users/profile` | Yes | Get profile |
+| PUT | `/api/users/profile` | Yes | Update profile |
+| GET | `/api/vault` | Yes | List passwords |
+| POST | `/api/vault` | Yes | Add password |
+| PUT | `/api/vault/:id` | Yes | Update password |
+| DELETE | `/api/vault/:id` | Yes | Delete password |
+| POST | `/api/vault/breach-check` | Yes | HaveIBeenPwned check |
+| POST | `/api/security/scan-url` | Yes | Phishing scan |
+| POST | `/api/security/password-strength` | Yes | Password strength |
+| POST | `/api/security/ip-lookup` | Yes | IP + geo lookup |
+| POST | `/api/security/whois` | Yes | WHOIS lookup |
+| POST | `/api/security/dns-lookup` | Yes | DNS records |
+| POST | `/api/security/port-scan` | Yes | Port scanner |
+| POST | `/api/security/ssl-check` | Yes | SSL certificate |
+| POST | `/api/security/header-analysis` | Yes | HTTP headers |
+| POST | `/api/security/file-hash` | Yes | File hash (MD5/SHA) |
+
+---
+
+## Environment Variables Reference
+
+### SERVER/.env
+
+```env
 PORT=5000
-MONGO_URI=mongodb+srv://<user>:<pass>@cluster.mongodb.net/vaultshield
-JWT_SECRET=<random 32+ char string>
-ENCRYPTION_KEY=<random 32+ char string>
-NODE_ENV=development
+MONGO_URI=mongodb+srv://...
+JWT_SECRET=minimum_32_char_secret
+ENCRYPTION_KEY=minimum_32_char_key
+NODE_ENV=production
+CLIENT_URL=https://your-app.vercel.app
 ```
 
-**CLIENT/.env**
+### CLIENT/.env
+
+```env
+VITE_API_URL=https://your-backend.onrender.com
 ```
-VITE_API_URL=http://localhost:5000
-```
-
----
-
-## API Endpoints
-
-### Auth — `/api/auth`
-| Method | Path        | Description         |
-|--------|-------------|---------------------|
-| POST   | `/register` | Create account      |
-| POST   | `/login`    | Login + get token   |
-
-### Vault — `/api/vault` (🔒 Protected)
-| Method | Path              | Description          |
-|--------|-------------------|----------------------|
-| GET    | `/`               | Get all passwords    |
-| POST   | `/`               | Add password entry   |
-| PUT    | `/:id`            | Update entry         |
-| DELETE | `/:id`            | Delete entry         |
-| POST   | `/breach-check`   | HaveIBeenPwned check |
-
-### Users — `/api/users` (🔒 Protected)
-| Method | Path        | Description          |
-|--------|-------------|----------------------|
-| GET    | `/profile`  | Get user profile     |
-| PUT    | `/profile`  | Update profile/password |
-
-### Security — `/api/security` (🔒 Protected)
-| Method | Path                 | Description               |
-|--------|----------------------|---------------------------|
-| POST   | `/scan-url`          | Phishing risk analysis    |
-| POST   | `/password-strength` | Password score            |
-| POST   | `/ip-lookup`         | GeoIP lookup              |
-| POST   | `/whois`             | WHOIS domain info         |
-| POST   | `/dns-lookup`        | DNS records               |
-| POST   | `/port-scan`         | Port status check         |
-| POST   | `/ssl-check`         | SSL/HTTPS check           |
-| POST   | `/header-analysis`   | HTTP header inspection    |
-| POST   | `/file-hash`         | File hash generation      |
-
----
-
-## Security Notes
-
-- All vault passwords are AES-256 encrypted before database storage
-- JWT tokens expire after 7 days
-- Breach checks use k-anonymity (only first 5 chars of SHA-1 hash sent to API)
-- All security tool endpoints require authentication
-- Never commit `.env` files with real credentials
