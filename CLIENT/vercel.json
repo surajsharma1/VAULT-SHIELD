@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "outputDirectory": "dist",
   "framework": "vite",
+  "outputDirectory": "dist",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

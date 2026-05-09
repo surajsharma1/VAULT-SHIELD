@@ -3,13 +3,13 @@ node_modules/
 CLIENT/node_modules/
 SERVER/node_modules/
 
-# Environment variables
+# Build output
+CLIENT/dist/
+
+# Environment variables - NEVER commit these
 .env
 SERVER/.env
 CLIENT/.env
-
-# Build output
-CLIENT/dist/
 
 # Logs
 *.log
@@ -18,3 +18,7 @@ npm-debug.log*
 # OS
 .DS_Store
 Thumbs.db
+
+# Editor
+.vscode/
+.idea/
