@@ -32,8 +32,8 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 
-// Explicitly handle preflight OPTIONS requests for all routes
-app.options('*', cors(corsOptions));
+// Explicitly handle preflight OPTIONS requests for all routes (Express 5 syntax)
+app.options('/{*path}', cors(corsOptions));
 
 app.use(express.json());
 
