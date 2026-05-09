@@ -11,7 +11,7 @@
     "dev": "concurrently \"npm run dev --workspace=SERVER\" \"npm run dev --workspace=CLIENT\"",
     "dev:server": "npm run dev --workspace=SERVER",
     "dev:client": "npm run dev --workspace=CLIENT",
-    "build": "npm run build --workspace=CLIENT",
+    "build": "cd CLIENT && npm install && npm run build",
     "start:server": "npm run start --workspace=SERVER",
     "install:all": "npm install && npm install --workspace=CLIENT && npm install --workspace=SERVER"
   },
