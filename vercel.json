@@ -1,10 +1,15 @@
 {
   "version": 2,
-  "buildCommand": "npm run build --workspace=CLIENT",
-  "outputDirectory": "CLIENT/dist",
-  "installCommand": "npm install --workspaces",
-  "framework": null,
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "builds": [
+    {
+      "src": "CLIENT/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
   ]
 }

@@ -16,3 +16,5 @@ services:
         sync: false
       - key: ENCRYPTION_KEY
         sync: false
+      - key: CLIENT_URL
+        sync: false
